@@ -10,10 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — Chicago census, crime and schools SQL (rebuilt) |
 
 ## Still to add
 
-- [ ] Final assignment notebook with the Chicago census / crime / schools queries
-- [ ] Stored procedure + transaction exercise (`UPDATE_LEADERS_SCORE`)
-- [ ] The CSV files' download URLs (or the files if small)
+- [ ] Optional: the real Chicago CSVs in `project/data/full` to run the queries on real data

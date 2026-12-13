@@ -1,6 +1,9 @@
-# ETL Toll Data — Apache Airflow Pipeline
+# Toll Data Pipelines — Apache Airflow (batch) + Apache Kafka (streaming)
 
-Final assignment for the IBM course *ETL and Data Pipelines with Shell, Airflow and Kafka* (Airflow part).
+Final assignment for the IBM course *ETL and Data Pipelines with Shell, Airflow and Kafka*. It has two parts:
+
+1. **Airflow part** (below): a batch ETL DAG that consolidates toll data files.
+2. **[Kafka part](#kafka-part--streaming-toll-data)**: a streaming pipeline from a traffic simulator into MySQL.
 
 **Scenario:** each national highway is run by a different toll operator, each with its own IT setup and file format. This pipeline collects traffic data from a **CSV**, a **TSV** and a **fixed-width** file, consolidates it into one CSV, transforms it, and loads it into a staging area — orchestrated as an Apache Airflow DAG built only with `BashOperator`.
 
@@ -30,7 +33,7 @@ Example output row:
 ## Repository layout
 
 ```
-etl-toll-data-airflow/
+project/
 ├── dags/
 │   └── ETL_toll_data.py          # the DAG (Exercise 1 + 2)
 ├── scripts/
@@ -38,6 +41,7 @@ etl-toll-data-airflow/
 │   └── run_pipeline_local.sh     # same bash commands as the DAG, no Airflow needed
 ├── tests/
 │   └── test_dag.py               # DAG integrity tests (pytest)
+├── kafka/                        # streaming part (generator, reader, MySQL table)
 ├── screenshots/                  # put the assignment screenshots here
 ├── data/                         # local data (git-ignored except sample/)
 ├── docker-compose.yml            # run Airflow locally
@@ -99,3 +103,28 @@ pytest -q
 
 ## Screenshots
 See [`screenshots/README.md`](screenshots/README.md) for the full checklist.
+
+## Kafka part — streaming toll data
+
+> **Note:** I rebuilt this part after finishing the course, because the lab environment wasn't saved. It follows the course brief, but it is not the exact code I submitted. The final assignment was graded 84% (AI-graded option).
+
+```
+toll_traffic_generator.py ──► Kafka topic "toll" ──► streaming_data_reader.py ──► MySQL tolldata.livetolldata
+ (producer, 1 event per vehicle)                       (consumer group toll-reader)
+```
+
+| File | Purpose |
+|---|---|
+| [`kafka/toll_traffic_generator.py`](kafka/toll_traffic_generator.py) | Producer: random vehicle passes `<timestamp>,<vehicle_id>,<vehicle_type>,<plaza_id>` |
+| [`kafka/streaming_data_reader.py`](kafka/streaming_data_reader.py) | Consumer: parses each message and inserts it with a parameterised `INSERT` |
+| [`kafka/livetolldata.sql`](kafka/livetolldata.sql) | MySQL database + table, check queries |
+| [`kafka/commands.sh`](kafka/commands.sh) | Start Kafka (KRaft), create the topic, run producer and consumer |
+| [`kafka/test_kafka_parts.py`](kafka/test_kafka_parts.py) | Broker-free test: every generated message parses correctly |
+
+```bash
+pip install kafka-python mysql-connector-python
+cd kafka && pytest -q          # 2 passed (no broker needed)
+```
+Running it end to end needs a Kafka broker and MySQL; the steps are in `kafka/commands.sh`. Connection settings come from environment variables, so no password is in the code.
+
+**What I learned:** Kafka decouples the producer from the consumer. The simulator keeps publishing even if the database is down, and the consumer group continues from its last committed offset when it restarts.

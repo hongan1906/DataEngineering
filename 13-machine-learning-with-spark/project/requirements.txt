@@ -1,0 +1,5 @@
+pyspark>=3.4,<4
+pandas
+numpy
+pytest
+setuptools   # Python 3.12+: pyspark.ml still imports distutils

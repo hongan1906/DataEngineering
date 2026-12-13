@@ -10,9 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | _Graded by quizzes and a final exam — no project_ |
 
 ## Still to add
 
-- [ ] Final assignment notebook (`.ipynb`) — e.g. extracting stock data / web scraping with `requests` and BeautifulSoup
-- [ ] Any lab notebooks you want to keep (API, pandas, file handling)
+Nothing — complete.

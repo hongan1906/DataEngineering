@@ -10,10 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — car sales dashboard (rebuilt in Python) |
 
 ## Still to add
 
-- [ ] Final assignment dashboard: screenshots (or exported PDF) from Cognos / Looker Studio
-- [ ] The dataset name/URL you used (e.g. car sales / ecommerce data)
-- [ ] Link to your Looker Studio report if it's shareable
+- [ ] Optional: a link to your Looker Studio report

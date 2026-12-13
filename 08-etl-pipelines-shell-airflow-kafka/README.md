@@ -10,9 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/)  |
+| Project | [project/](project/) — Airflow batch DAG + Kafka streaming pipeline |
 
 ## Still to add
 
-- [ ] **Kafka part of the final assignment**: `streaming_data_reader.py` (and `toll_traffic_generator.py` if you edited it), the MySQL `livetolldata` table DDL
-- [ ] Screenshots: Airflow (`submit_dag`, `dag_runs` …) and Kafka (`start_zookeeper`/`start_kafka`, `create_topic`, `simulator_output`, `streaming_reader_code`, `output_rows`)
+- [ ] Optional: screenshots of the Airflow and Kafka runs

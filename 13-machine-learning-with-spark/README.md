@@ -10,9 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — Spark ML pipeline: MPG regression (rebuilt) |
 
 ## Still to add
 
-- [ ] Final project notebook / `.py` (Spark ML pipeline — e.g. MPG regression: ETL → features → train → evaluate → save/load)
-- [ ] Model metrics output (RMSE, R²) and screenshots
+Nothing — complete.

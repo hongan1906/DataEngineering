@@ -10,11 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — largest banks ETL + multi-format ETL lab (rebuilt) |
 
 ## Still to add
 
-- [ ] `etl_code.py` from the ETL lab (+ the sample source files or their download URL)
-- [ ] `banks_project.py` (final project: largest banks → GBP/EUR/INR → CSV + SQLite)
-- [ ] `code_log.txt` / `log_file.txt` output
-- [ ] Screenshots required by the final submission
+- [ ] Optional: your original `banks_project.py`, if you find it, to replace the rebuilt version

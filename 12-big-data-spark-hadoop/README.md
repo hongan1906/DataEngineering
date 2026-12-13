@@ -10,10 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — Spark DataFrames + Spark SQL on employee data (rebuilt) |
 
 ## Still to add
 
-- [ ] Final assignment notebook (Spark DataFrames + Spark SQL on the employee dataset)
-- [ ] Any lab you want to keep (HDFS/MapReduce word count, Hive)
-- [ ] Screenshots of results
+Nothing — complete.

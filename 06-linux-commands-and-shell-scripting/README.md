@@ -10,10 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — automated backup script + cron (rebuilt) |
 
 ## Still to add
 
-- [ ] `backup.sh` (final project)
-- [ ] The crontab line you used
-- [ ] Screenshots of the script and the backup run
+Nothing — complete.
