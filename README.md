@@ -1,101 +1,54 @@
-# ETL Toll Data — Apache Airflow Pipeline
+# IBM Data Engineering Professional Certificate — notes & projects
 
-Final assignment for the IBM course *ETL and Data Pipelines with Shell, Airflow and Kafka* (Airflow part).
+My learning repository for the [IBM Data Engineering Professional Certificate](https://www.coursera.org/professional-certificates/ibm-data-engineer) (Coursera, 16 courses).
+For every course there is a **theory review**, a **syntax cheat sheet** and, where the course has one, the **project** I built.
 
-**Scenario:** each national highway is run by a different toll operator, each with its own IT setup and file format. This pipeline collects traffic data from a **CSV**, a **TSV** and a **fixed-width** file, consolidates it into one CSV, transforms it, and loads it into a staging area — orchestrated as an Apache Airflow DAG built only with `BashOperator`.
+## Courses
 
-## Pipeline
+| # | Course | Theory | Cheat sheet | Project |
+|---|---|---|---|---|
+| 1 | [Introduction to Data Engineering](01-introduction-to-data-engineering/) | [theory](01-introduction-to-data-engineering/notes/theory.md) | [syntax](01-introduction-to-data-engineering/notes/cheatsheet.md) | — theory course |
+| 2 | [Python for Data Science & AI: Hands-On Development](02-python-for-data-science-ai/) | [theory](02-python-for-data-science-ai/notes/theory.md) | [syntax](02-python-for-data-science-ai/notes/cheatsheet.md) | ⏳ to add |
+| 3 | [Python Project for Data Engineering](03-python-project-for-data-engineering/) | [theory](03-python-project-for-data-engineering/notes/theory.md) | [syntax](03-python-project-for-data-engineering/notes/cheatsheet.md) | ⏳ to add |
+| 4 | [Introduction to Relational Databases (RDBMS)](04-introduction-to-relational-databases/) | [theory](04-introduction-to-relational-databases/notes/theory.md) | [syntax](04-introduction-to-relational-databases/notes/cheatsheet.md) | ⏳ to add |
+| 5 | [Databases and SQL for Data Science with Python](05-databases-and-sql-with-python/) | [theory](05-databases-and-sql-with-python/notes/theory.md) | [syntax](05-databases-and-sql-with-python/notes/cheatsheet.md) | ⏳ to add |
+| 6 | [Hands-on Introduction to Linux Commands and Shell Scripting](06-linux-commands-and-shell-scripting/) | [theory](06-linux-commands-and-shell-scripting/notes/theory.md) | [syntax](06-linux-commands-and-shell-scripting/notes/cheatsheet.md) | ⏳ to add |
+| 7 | [Relational Database Administration (DBA)](07-relational-database-administration/) | [theory](07-relational-database-administration/notes/theory.md) | [syntax](07-relational-database-administration/notes/cheatsheet.md) | ⏳ to add |
+| 8 | [ETL and Data Pipelines with Shell, Airflow and Kafka](08-etl-pipelines-shell-airflow-kafka/) | [theory](08-etl-pipelines-shell-airflow-kafka/notes/theory.md) | [syntax](08-etl-pipelines-shell-airflow-kafka/notes/cheatsheet.md) | [✅ project](08-etl-pipelines-shell-airflow-kafka/project/) |
+| 9 | [Data Warehouse Fundamentals](09-data-warehouse-fundamentals/) | [theory](09-data-warehouse-fundamentals/notes/theory.md) | [syntax](09-data-warehouse-fundamentals/notes/cheatsheet.md) | [✅ project](09-data-warehouse-fundamentals/project/) |
+| 10 | [BI Dashboards with IBM Cognos Analytics and Google Looker](10-bi-dashboards-cognos-looker/) | [theory](10-bi-dashboards-cognos-looker/notes/theory.md) | [syntax](10-bi-dashboards-cognos-looker/notes/cheatsheet.md) | ⏳ to add |
+| 11 | [Introduction to NoSQL Databases](11-introduction-to-nosql-databases/) | [theory](11-introduction-to-nosql-databases/notes/theory.md) | [syntax](11-introduction-to-nosql-databases/notes/cheatsheet.md) | [✅ project](11-introduction-to-nosql-databases/project/) |
+| 12 | [Introduction to Big Data with Spark and Hadoop](12-big-data-spark-hadoop/) | [theory](12-big-data-spark-hadoop/notes/theory.md) | [syntax](12-big-data-spark-hadoop/notes/cheatsheet.md) | ⏳ to add |
+| 13 | [Machine Learning with Apache Spark](13-machine-learning-with-spark/) | [theory](13-machine-learning-with-spark/notes/theory.md) | [syntax](13-machine-learning-with-spark/notes/cheatsheet.md) | ⏳ to add |
+| 14 | [Data Engineering Capstone Project](14-data-engineering-capstone/) | [theory](14-data-engineering-capstone/notes/theory.md) | [syntax](14-data-engineering-capstone/notes/cheatsheet.md) | [✅ project](14-data-engineering-capstone/project/) |
+| 15 | [Generative AI: Elevate your Data Engineering Career](15-generative-ai-for-data-engineering/) | [theory](15-generative-ai-for-data-engineering/notes/theory.md) | [syntax](15-generative-ai-for-data-engineering/notes/cheatsheet.md) | — theory course |
+| 16 | [Data Engineering Career Guide and Interview Preparation](16-career-guide-interview-prep/) | [theory](16-career-guide-interview-prep/notes/theory.md) | [syntax](16-career-guide-interview-prep/notes/cheatsheet.md) | — theory course |
 
-```
-unzip_data ─► extract_data_from_csv ─► extract_data_from_tsv ─► extract_data_from_fixed_width ─► consolidate_data ─► transform_data
-```
+## Featured projects
 
-| Task | What it does | Output |
-|---|---|---|
-| `unzip_data` | `tar -xzf tolldata.tgz` into `staging/` | raw files |
-| `extract_data_from_csv` | Rowid, Timestamp, Anonymized Vehicle number, Vehicle type from `vehicle-data.csv` (`cut -d, -f1-4`) | `csv_data.csv` |
-| `extract_data_from_tsv` | Number of axles, Tollplaza id, Tollplaza code from `tollplaza-data.tsv` (`cut -f5-7`, tabs → commas, strip `\r`) | `tsv_data.csv` |
-| `extract_data_from_fixed_width` | Type of Payment code, Vehicle Code from `payment-data.txt` (chars 59–67) | `fixed_width_data.csv` |
-| `consolidate_data` | `paste -d,` the three files side by side | `extracted_data.csv` |
-| `transform_data` | Upper-case the `Vehicle type` column with `tr` | `transformed_data.csv` |
+- **[SoftCart data platform](14-data-engineering-capstone/project/)** (capstone) — MySQL OLTP, MongoDB catalog, PostgreSQL star-schema warehouse, Python incremental ETL, Airflow, Spark analytics and ML, all runnable with Docker Compose.
+- **[Toll data ETL with Airflow](08-etl-pipelines-shell-airflow-kafka/project/)** — consolidates CSV, TSV and fixed-width files with a BashOperator DAG; includes DAG tests and a no-Airflow runner.
+- **[Solid waste data warehouse](09-data-warehouse-fundamentals/project/)** — star schema in PostgreSQL with GROUPING SETS, ROLLUP, CUBE and a materialized view.
+- **[MongoDB → Cassandra lab](11-introduction-to-nosql-databases/project/)** — import, aggregate, export and re-model movie data across two NoSQL stores.
 
-Final column order:
-`Rowid, Timestamp, Anonymized Vehicle number, Vehicle type, Number of axles, Tollplaza id, Tollplaza code, Type of Payment code, Vehicle Code`
+## Skills covered
 
-Example output row:
-```
-1,Thu Aug 19 21:56:04 2021,216739,CAR,2,5506,PC7D62772,PTE,VC859
-```
+SQL (MySQL, PostgreSQL, Db2) · Python (pandas, DB-API) · Bash & cron · data modelling (normalisation, star schema) · ETL / ELT · Apache Airflow · Apache Kafka · MongoDB · Cassandra · Hadoop · Apache Spark (SQL, MLlib) · BI dashboards · Docker
 
 ## Repository layout
 
 ```
-etl-toll-data-airflow/
-├── dags/
-│   └── ETL_toll_data.py          # the DAG (Exercise 1 + 2)
-├── scripts/
-│   ├── make_sample_data.py       # builds a sample tolldata.tgz in the course's format
-│   └── run_pipeline_local.sh     # same bash commands as the DAG, no Airflow needed
-├── tests/
-│   └── test_dag.py               # DAG integrity tests (pytest)
-├── screenshots/                  # put the assignment screenshots here
-├── data/                         # local data (git-ignored except sample/)
-├── docker-compose.yml            # run Airflow locally
-└── requirements.txt
+NN-course-name/
+├── README.md          what the course covers + what is still to add
+├── notes/
+│   ├── theory.md      concepts in my own words + interview questions
+│   └── cheatsheet.md  syntax and commands with short examples
+└── project/           lab / final assignment (courses with a project)
 ```
 
-## Data source
+## About me
 
-The course dataset:
-```bash
-curl -o tolldata.tgz "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0250EN-SkillsNetwork/labs/Final%20Assignment/tolldata.tgz"
-```
-If you can't download it, `python scripts/make_sample_data.py data/sample` generates a 20-row sample with the same layout (including the TSV's Windows line endings).
+I'm An Truong, a supply chain and procurement professional (Schneider Electric, KONE, Mitsubishi Logisnext) building data engineering skills on top of operations experience. Based in Helsinki.  
+**YADA — Yet An-other Data Anthusiast.**
 
-## How to run
-
-### Option A — IBM Skills Network lab (for the graded screenshots)
-```bash
-sudo mkdir -p /home/project/airflow/dags/finalassignment/staging
-sudo chmod -R 777 /home/project/airflow/dags/finalassignment
-sudo curl "<dataset url above>" -o /home/project/airflow/dags/finalassignment/tolldata.tgz
-
-cp dags/ETL_toll_data.py /home/project/airflow/dags/       # "submit" the DAG
-airflow dags list | grep ETL_toll_data                     # submit_dag.jpg
-airflow dags list-import-errors                            # if it's missing
-airflow dags unpause ETL_toll_data                         # unpause_trigger_dag.jpg
-airflow dags trigger ETL_toll_data
-airflow tasks list ETL_toll_data                           # dag_tasks.jpg
-airflow dags list-runs -d ETL_toll_data                    # dag_runs.jpg
-```
-
-### Option B — locally with Docker
-```bash
-mkdir -p data/docker_run/staging && chmod -R 777 data/docker_run
-python scripts/make_sample_data.py data/sample
-cp data/sample/tolldata.tgz data/docker_run/
-docker compose up
-```
-Open http://localhost:8080 (user `admin`, password in the container log). The DAG reads `TOLL_BASE_DIR`, so the same file works in the lab and in Docker.
-
-### Option C — no Airflow at all
-```bash
-python scripts/make_sample_data.py data/sample
-mkdir -p data/local_run && cp data/sample/tolldata.tgz data/local_run/
-bash scripts/run_pipeline_local.sh data/local_run
-```
-
-### Tests
-```bash
-pip install -r requirements.txt   # Airflow 2.10.x needs Python 3.9–3.12
-pytest -q
-```
-
-## Notes
-- Built for **Airflow 2.4+** (uses `schedule=`). On an older Airflow, change it to `schedule_interval=timedelta(days=1)`.
-- `start_date` is "today" (as the assignment asks) via `pendulum.today("UTC")`; trigger the DAG manually to run it right away.
-- Replace `owner` and `email` in `default_args` with your own details.
-- `transform_data` upper-cases **only** the vehicle type column (`tr` on that column, then `paste` back) instead of the whole line, so timestamps stay intact.
-
-## Screenshots
-See [`screenshots/README.md`](screenshots/README.md) for the full checklist.
+<sub>Course datasets are provided by IBM Skills Network; this is my personal learning repository, not an official IBM repository.</sub>

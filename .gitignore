@@ -1,11 +1,22 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 .pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets — commit .env.example, never .env
+.env
+
+# Airflow local state
 airflow_home/
 logs/
 *.db
-# local runs and real data; keep the generated sample
-data/*
-!data/sample/
+
+# Downloaded / generated course data (each project keeps only small samples)
+**/project/data/*
+!**/project/data/sample/
+*.tar
+*.tar.gz
+!**/project/data/sample/*.tgz
