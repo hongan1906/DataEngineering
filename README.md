@@ -10,7 +10,7 @@ For every course there is a **theory review**, a **syntax cheat sheet** and, whe
 | 1 | [Introduction to Data Engineering](01-introduction-to-data-engineering/) | [theory](01-introduction-to-data-engineering/notes/theory.md) | [syntax](01-introduction-to-data-engineering/notes/cheatsheet.md) | — theory course |
 | 2 | [Python for Data Science & AI: Hands-On Development](02-python-for-data-science-ai/) | [theory](02-python-for-data-science-ai/notes/theory.md) | [syntax](02-python-for-data-science-ai/notes/cheatsheet.md) | ⏳ to add |
 | 3 | [Python Project for Data Engineering](03-python-project-for-data-engineering/) | [theory](03-python-project-for-data-engineering/notes/theory.md) | [syntax](03-python-project-for-data-engineering/notes/cheatsheet.md) | ⏳ to add |
-| 4 | [Introduction to Relational Databases (RDBMS)](04-introduction-to-relational-databases/) | [theory](04-introduction-to-relational-databases/notes/theory.md) | [syntax](04-introduction-to-relational-databases/notes/cheatsheet.md) | ⏳ to add |
+| 4 | [Introduction to Relational Databases (RDBMS)](04-introduction-to-relational-databases/) | [theory](04-introduction-to-relational-databases/notes/theory.md) | [syntax](04-introduction-to-relational-databases/notes/cheatsheet.md) | [✅ project](04-introduction-to-relational-databases/project/) |
 | 5 | [Databases and SQL for Data Science with Python](05-databases-and-sql-with-python/) | [theory](05-databases-and-sql-with-python/notes/theory.md) | [syntax](05-databases-and-sql-with-python/notes/cheatsheet.md) | ⏳ to add |
 | 6 | [Hands-on Introduction to Linux Commands and Shell Scripting](06-linux-commands-and-shell-scripting/) | [theory](06-linux-commands-and-shell-scripting/notes/theory.md) | [syntax](06-linux-commands-and-shell-scripting/notes/cheatsheet.md) | ⏳ to add |
 | 7 | [Relational Database Administration (DBA)](07-relational-database-administration/) | [theory](07-relational-database-administration/notes/theory.md) | [syntax](07-relational-database-administration/notes/cheatsheet.md) | ⏳ to add |
@@ -29,6 +29,7 @@ For every course there is a **theory review**, a **syntax cheat sheet** and, whe
 - **[SoftCart data platform](14-data-engineering-capstone/project/)** (capstone) — MySQL OLTP, MongoDB catalog, PostgreSQL star-schema warehouse, Python incremental ETL, Airflow, Spark analytics and ML, all runnable with Docker Compose.
 - **[Toll data ETL with Airflow](08-etl-pipelines-shell-airflow-kafka/project/)** — consolidates CSV, TSV and fixed-width files with a BashOperator DAG; includes DAG tests and a no-Airflow runner.
 - **[Solid waste data warehouse](09-data-warehouse-fundamentals/project/)** — star schema in PostgreSQL with GROUPING SETS, ROLLUP, CUBE and a materialized view.
+- **[Coffee shop sales database](04-introduction-to-relational-databases/project/)** — normalized (3NF) PostgreSQL schema with constraints, a reporting view and a materialized view.
 - **[MongoDB → Cassandra lab](11-introduction-to-nosql-databases/project/)** — import, aggregate, export and re-model movie data across two NoSQL stores.
 
 ## Skills covered

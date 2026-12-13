@@ -10,9 +10,8 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — _to be added_ |
+| Project | [project/](project/) — coffee shop sales database (graded 100%) |
 
 ## Still to add
 
-- [ ] Final project: coffee-shop ERD (image or pgAdmin `.pgerd`), the generated `CREATE` script, views, and the exported SQL
-- [ ] Screenshots of the ERD and the loaded tables
+- [ ] Optional: ERD image from pgAdmin
