@@ -1,0 +1,71 @@
+-- Questions on Chicago census, crime and public-school data.
+-- Written for SQLite (as in the course notebook); work in MySQL/Db2 with minor changes.
+-- Tables: CENSUS_DATA, CHICAGO_CRIME_DATA, CHICAGO_PUBLIC_SCHOOLS
+
+-- 1. Total number of crimes recorded
+SELECT COUNT(*) AS total_crimes FROM CHICAGO_CRIME_DATA;
+
+-- 2. Community areas with per-capita income below 11,000
+SELECT COMMUNITY_AREA_NAME, PER_CAPITA_INCOME
+FROM CENSUS_DATA
+WHERE PER_CAPITA_INCOME < 11000
+ORDER BY PER_CAPITA_INCOME;
+
+-- 3. Case numbers of crimes involving minors
+SELECT CASE_NUMBER, PRIMARY_TYPE, DESCRIPTION
+FROM CHICAGO_CRIME_DATA
+WHERE DESCRIPTION LIKE '%MINOR%' OR PRIMARY_TYPE LIKE '%CHILD%';
+
+-- 4. Kidnapping crimes involving a child
+SELECT CASE_NUMBER, DATE, DESCRIPTION
+FROM CHICAGO_CRIME_DATA
+WHERE PRIMARY_TYPE = 'KIDNAPPING' AND DESCRIPTION LIKE '%CHILD%';
+
+-- 5. Kinds of crimes recorded at schools (no repetitions)
+SELECT DISTINCT PRIMARY_TYPE, LOCATION_DESCRIPTION
+FROM CHICAGO_CRIME_DATA
+WHERE LOCATION_DESCRIPTION LIKE '%SCHOOL%'
+ORDER BY PRIMARY_TYPE;
+
+-- 6. Average safety score per school type
+SELECT "Elementary, Middle, or High School" AS school_type,
+       ROUND(AVG(SAFETY_SCORE), 2) AS avg_safety_score
+FROM CHICAGO_PUBLIC_SCHOOLS
+GROUP BY school_type;
+
+-- 7. Five community areas with the highest % of households below poverty
+SELECT COMMUNITY_AREA_NAME, PERCENT_HOUSEHOLDS_BELOW_POVERTY
+FROM CENSUS_DATA
+ORDER BY PERCENT_HOUSEHOLDS_BELOW_POVERTY DESC
+LIMIT 5;
+
+-- 8. Most crime-prone community area (number only)
+SELECT COMMUNITY_AREA_NUMBER, COUNT(*) AS crimes
+FROM CHICAGO_CRIME_DATA
+GROUP BY COMMUNITY_AREA_NUMBER
+ORDER BY crimes DESC
+LIMIT 1;
+
+-- 9. Hardship index of the area with the highest hardship (sub-query)
+SELECT COMMUNITY_AREA_NAME, HARDSHIP_INDEX
+FROM CENSUS_DATA
+WHERE HARDSHIP_INDEX = (SELECT MAX(HARDSHIP_INDEX) FROM CENSUS_DATA);
+
+-- 10. Name of the most crime-prone community area (sub-query, no join)
+SELECT COMMUNITY_AREA_NAME
+FROM CENSUS_DATA
+WHERE COMMUNITY_AREA_NUMBER = (
+    SELECT COMMUNITY_AREA_NUMBER FROM CHICAGO_CRIME_DATA
+    GROUP BY COMMUNITY_AREA_NUMBER ORDER BY COUNT(*) DESC LIMIT 1);
+
+-- 11. Schools with their community's hardship index (LEFT JOIN keeps schools without census match)
+SELECT s.NAME_OF_SCHOOL, s.COMMUNITY_AREA_NAME, c.HARDSHIP_INDEX
+FROM CHICAGO_PUBLIC_SCHOOLS s
+LEFT JOIN CENSUS_DATA c ON s.COMMUNITY_AREA_NUMBER = c.COMMUNITY_AREA_NUMBER
+ORDER BY c.HARDSHIP_INDEX DESC;
+
+-- 12. Crimes with the community area name (INNER JOIN)
+SELECT cr.CASE_NUMBER, cr.PRIMARY_TYPE, ce.COMMUNITY_AREA_NAME
+FROM CHICAGO_CRIME_DATA cr
+JOIN CENSUS_DATA ce ON cr.COMMUNITY_AREA_NUMBER = ce.COMMUNITY_AREA_NUMBER
+LIMIT 10;
