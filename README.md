@@ -35,6 +35,10 @@ Projects marked *rebuilt* were written again after the course because the IBM la
 - **[Spark ML pipeline](13-machine-learning-with-spark/project/)** — feature engineering, linear regression, evaluation and model persistence in Spark MLlib.
 - **[MongoDB → Cassandra lab](11-introduction-to-nosql-databases/project/)** — import, aggregate, export and re-model movie data across two NoSQL stores.
 
+## Other projects
+
+- **[COLEDEK23 / TPC-H Snowflake analytics](COLEDEK23/tpch-snowflake-analytics/)** — medallion pipeline with tasks, data quality checks, UDFs and Snowpark on Snowflake's TPC-H sample data (copied from [tpch-snowflake-analytics](https://github.com/hongan1906/tpch-snowflake-analytics)).
+
 ## Skills covered
 
 SQL (MySQL, PostgreSQL, Db2) · Python (pandas, DB-API) · Bash & cron · data modelling (normalisation, star schema) · ETL / ELT · Apache Airflow · Apache Kafka · MongoDB · Cassandra · Hadoop · Apache Spark (SQL, MLlib) · BI dashboards · Docker

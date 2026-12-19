@@ -1,0 +1,45 @@
+digraph pipeline {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=20, labelloc=t, label="TPC-H data pipeline: Files → Stage → Bronze → Silver → Gold\n ", pad=0.4, nodesep=0.35, ranksep=0.45, bgcolor="white"];
+  node  [fontname="Helvetica", fontsize=13, shape=box, style="rounded,filled", penwidth=1.4];
+  edge  [fontname="Helvetica", fontsize=11, color="#555555", penwidth=1.3];
+
+  files  [label="DATA FILES\n(region, nation, customer, supplier, part,\npartsupp, orders, lineitem – gzip CSV)\n+ incremental batch files (batch_001)", fillcolor="#eef2f7", color="#7a8aa0"];
+  stage  [label="INTERNAL STAGE  @STAGING.TPCH_DATA_STAGE\none folder per table · file format FF_TPCH_CSV", fillcolor="#e3ecf9", color="#4a74b8"];
+
+  subgraph cluster_bronze {
+    label="BRONZE  –  schema STAGING (raw)"; labeljust=l; style="rounded,filled"; fillcolor="#f6ece3"; color="#a8774a"; fontsize=14;
+    bronze [label="ORDERS · CUSTOMER · LINEITEM  (+ _SOURCE_FILE, _LOADED_AT)\nPART · SUPPLIER · PARTSUPP · NATION · REGION", fillcolor="white", color="#a8774a"];
+    streams [label="STREAMS (CDC, append-only)\nSTR_ORDERS_BRONZE · STR_CUSTOMER_BRONZE · STR_LINEITEM_BRONZE", fillcolor="white", color="#a8774a"];
+  }
+
+  tasks1 [label="TASK DAG (every 5 min, only WHEN a stream has data)\nTASK_BRONZE_TO_SILVER_ORDERS (root) → _CUSTOMERS, _LINEITEM\ncall stored procedures: MERGE + QUALIFY dedup + enrich", fillcolor="#fff7d6", color="#c9a227"];
+
+  silver [label="SILVER  –  schema ANALYTICS (cleaned & enriched)
+
+ORDERS_SILVER (+ status desc, year/month/quarter, clerk id)
+CUSTOMER_SILVER (+ nation, region)
+LINEITEM_SILVER (+ part, supplier, net/final price, ship delay)", fillcolor="#eef0f2", color="#7d8790", penwidth=1.8];
+
+  tasks2 [label="TASKS  TASK_SILVER_TO_GOLD_DAILY_SALES · TASK_SILVER_TO_GOLD_CUSTOMER_LTV\nINSERT OVERWRITE aggregates", fillcolor="#fff7d6", color="#c9a227"];
+
+  gold [label="GOLD  –  schema REPORTS (business metrics)
+
+DAILY_SALES_SUMMARY · CUSTOMER_LTV
+CUSTOMER_RFM_SCORES · MONTHLY_SALES_TREND (Snowpark)
+V_CUSTOMER_LTV_SECURE (secure view)", fillcolor="#fbf3d9", color="#b8902a", penwidth=1.8];
+
+  reports [label="REPORTS & DASHBOARDS  (role TPCH_VIEWER)", fillcolor="#e6f2e6", color="#4f8a4f"];
+  udfs [label="UDFS schema\nSQL + Python UDFs", fillcolor="#f0e8f6", color="#8a64a8"];
+
+  files  -> stage   [label="  PUT / COPY INTO @stage"];
+  stage  -> bronze  [label="  COPY INTO  /  Snowpipe (PIPE_ORDERS)"];
+  bronze -> streams [label="  new rows captured"];
+  streams -> tasks1;
+  tasks1 -> silver;
+  silver -> tasks2;
+  tasks2 -> gold;
+  gold -> reports;
+  udfs -> silver [style=dashed, color="#8a64a8"];
+  udfs -> gold   [style=dashed, color="#8a64a8"];
+}
