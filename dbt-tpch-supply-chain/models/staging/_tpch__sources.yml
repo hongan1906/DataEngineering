@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: tpch
+    description: >
+      Raw TPC-H benchmark tables (scale factor 1: ~1.5M orders, ~6M order lines).
+      By default read from Snowflake's shared SNOWFLAKE_SAMPLE_DATA.TPCH_SF1;
+      switch with the vars `tpch_database` / `tpch_schema`.
+    database: "{{ var('tpch_database') }}"
+    schema: "{{ var('tpch_schema') }}"
+    quoting:
+      database: false
+      schema: false
+      identifier: false
+    tables:
+      - name: region
+        description: 5 world regions.
+        columns:
+          - name: r_regionkey
+            data_tests: [unique, not_null]
+      - name: nation
+        description: 25 nations, each in one region.
+        columns:
+          - name: n_nationkey
+            data_tests: [unique, not_null]
+      - name: supplier
+        description: Suppliers (10,000 at SF1).
+        columns:
+          - name: s_suppkey
+            data_tests: [unique, not_null]
+      - name: part
+        description: Parts / SKUs (200,000 at SF1).
+        columns:
+          - name: p_partkey
+            data_tests: [unique, not_null]
+      - name: partsupp
+        description: Which supplier can supply which part, at what cost, with how much stock (4 suppliers per part).
+      - name: customer
+        description: Customers (150,000 at SF1).
+        columns:
+          - name: c_custkey
+            data_tests: [unique, not_null]
+      - name: orders
+        description: Customer order headers.
+        columns:
+          - name: o_orderkey
+            data_tests: [unique, not_null]
+      - name: lineitem
+        description: Order lines, with ship / commit / receipt dates – the basis for delivery KPIs.

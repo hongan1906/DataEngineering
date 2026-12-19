@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: dim_suppliers
+    description: One row per supplier, with location and catalogue size.
+    columns:
+      - name: supplier_key
+        data_tests: [unique, not_null]
+      - name: supplier_region
+        data_tests: [not_null]
+
+  - name: dim_parts
+    description: One row per part, with how many approved suppliers it has and their cost range.
+    columns:
+      - name: part_key
+        data_tests: [unique, not_null]
+      - name: supplier_count
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: supplier_cost_spread_pct
+        description: (max supplier cost − min supplier cost) / min supplier cost.
+
+  - name: dim_customers
+    description: One row per customer.
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+
+  - name: fct_order_lines
+    description: >
+      Incremental fact table, one row per order line. Contains money (net amount, supply cost, margin),
+      lead times and the on-time flag. Clustered by ship_date.
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+      - name: supplier_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_suppliers')
+                field: supplier_key
+      - name: part_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_parts')
+                field: part_key
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: is_on_time
+        description: "{{ doc('is_on_time') }}"
+        data_tests: [not_null]
+      - name: delay_days
+        description: "{{ doc('delay_days') }}"
+      - name: net_amount
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+
+  - name: fct_orders
+    description: One row per order, rolled up from fct_order_lines.
+    columns:
+      - name: order_key
+        data_tests: [unique, not_null]
+      - name: is_otif
+        description: "{{ doc('otif') }}"
+        data_tests: [not_null]
+      - name: order_cycle_days
+        description: Order date to the receipt of the last line.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0

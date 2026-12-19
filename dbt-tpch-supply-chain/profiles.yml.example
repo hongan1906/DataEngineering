@@ -1,0 +1,33 @@
+# Copy to ~/.dbt/profiles.yml (or keep it in this folder as profiles.yml – it is git-ignored).
+# Objects come from my COLEDEK23 Snowflake setup:
+#   warehouse TPCH_WH, database TPCH_ANALYTICS_DB, role TPCH_ADMIN (owns the database, can create schemas).
+tpch_supply_chain:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"     # e.g. abc12345.eu-north-1.aws
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      # Snowflake blocks password-only sign-in for human users, so use browser SSO
+      # or key-pair authentication.
+      authenticator: externalbrowser
+      # private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TPCH_ADMIN
+      warehouse: TPCH_WH
+      database: TPCH_ANALYTICS_DB
+      schema: DBT_DEV          # dev schemas: DBT_DEV_STAGING, DBT_DEV_MARTS, ...
+      threads: 4
+      client_session_keep_alive: false
+
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TPCH_ADMIN
+      warehouse: TPCH_WH
+      database: TPCH_ANALYTICS_DB
+      schema: DBT              # prod schemas: DBT_STAGING, DBT_INTERMEDIATE, DBT_MARTS, ...
+      # The DBT_ prefix keeps dbt's schemas apart from the hand-built
+      # STAGING / ANALYTICS / REPORTS schemas of the COLEDEK23 pipeline.
+      threads: 4

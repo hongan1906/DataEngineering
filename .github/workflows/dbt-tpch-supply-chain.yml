@@ -1,0 +1,27 @@
+name: dbt-tpch-supply-chain
+
+on:
+  push:
+    paths: ["dbt-tpch-supply-chain/**", ".github/workflows/dbt-tpch-supply-chain.yml"]
+  pull_request:
+    paths: ["dbt-tpch-supply-chain/**", ".github/workflows/dbt-tpch-supply-chain.yml"]
+
+jobs:
+  parse:
+    name: dbt deps + parse
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt-tpch-supply-chain
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt-tpch-supply-chain/ci
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "dbt-snowflake>=1.10,<2"
+      # parse checks every model, YAML file, test and Jinja macro without connecting to Snowflake
+      - run: dbt deps
+      - run: dbt parse --warn-error

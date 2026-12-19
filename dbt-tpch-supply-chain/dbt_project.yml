@@ -1,0 +1,61 @@
+name: tpch_supply_chain
+version: "1.0.0"
+config-version: 2
+
+profile: tpch_supply_chain
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+vars:
+  # Where the raw TPC-H tables live.
+  #   Default: Snowflake's shared sample data (works on every Snowflake account).
+  #   To read the Bronze layer from my COLEDEK23 project instead:
+  #     dbt build --vars '{tpch_database: TPCH_ANALYTICS_DB, tpch_schema: STAGING}'
+  tpch_database: SNOWFLAKE_SAMPLE_DATA
+  tpch_schema: TPCH_SF1
+  # Incremental fact: re-process this many days before the latest loaded ship date
+  incremental_lookback_days: 3
+  # Part supply risk: flag the parts whose stock cover (months of demand) is in
+  # the lowest 10% of all parts
+  low_coverage_percentile: 0.1
+  # ...or whose approved suppliers are mostly (>= this share) in scorecard tier C or D
+  weak_supplier_share_threshold: 0.75
+
+models:
+  tpch_supply_chain:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+      +tags: ["staging"]
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+      +tags: ["intermediate"]
+    marts:
+      +schema: marts
+      +materialized: table
+      core:
+        +tags: ["marts", "core"]
+      supply_chain:
+        +tags: ["marts", "supply_chain"]
+
+seeds:
+  tpch_supply_chain:
+    +schema: seeds
+    ship_mode_categories:
+      +column_types:
+        ship_mode: varchar(10)
+        transport_category: varchar(20)
+        is_expedited: boolean

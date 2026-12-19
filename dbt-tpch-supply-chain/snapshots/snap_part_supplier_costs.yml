@@ -1,0 +1,13 @@
+snapshots:
+  - name: snap_part_supplier_costs
+    description: >
+      Type 2 history of each supplier's unit cost and stock for each part.
+      Every `dbt snapshot` run records a new version when the cost or available quantity changes,
+      so purchase price variance can be analysed over time.
+    relation: ref('stg_tpch__part_suppliers')
+    config:
+      schema: snapshots
+      unique_key: part_supplier_id
+      strategy: check
+      check_cols: [unit_supply_cost, available_qty]
+      hard_deletes: invalidate

@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: mart_supplier_scorecard
+    description: >
+      One row per supplier. Supplier score (0–100) = 50% on-time rate + 30% lateness + 20% quality (returns),
+      each measured as the supplier's percentile rank against all suppliers. Tiers: A ≥ 75, B ≥ 50, C ≥ 25, D below.
+    columns:
+      - name: supplier_key
+        data_tests: [unique, not_null]
+      - name: on_time_rate
+        description: Share of the supplier's lines that arrived on or before the commit date.
+        data_tests: [not_null, is_valid_rate]
+      - name: return_rate
+        data_tests: [is_valid_rate]
+      - name: supplier_score
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: supplier_tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["A - preferred", "B - approved", "C - monitor", "D - review"]
+
+  - name: mart_supplier_delivery_monthly
+    description: One row per supplier per receipt month, with a 3-month rolling on-time rate.
+    columns:
+      - name: supplier_month_id
+        data_tests: [unique, not_null]
+      - name: on_time_rate
+        data_tests: [is_valid_rate]
+      - name: on_time_rate_3m_rolling
+        data_tests: [is_valid_rate]
+
+  - name: mart_otif_monthly
+    description: "One row per order month and priority, fulfilled orders only. {{ doc('otif') }}"
+    columns:
+      - name: otif_month_id
+        data_tests: [unique, not_null]
+      - name: otif_rate
+        data_tests: [not_null, is_valid_rate]
+      - name: line_on_time_rate
+        data_tests: [is_valid_rate]
+
+  - name: mart_ship_mode_performance
+    description: One row per ship mode and order priority – speed and reliability of each mode.
+    columns:
+      - name: ship_mode_priority_id
+        data_tests: [unique, not_null]
+      - name: on_time_rate
+        data_tests: [is_valid_rate]
+
+  - name: mart_part_supply_risk
+    description: >
+      One row per part. Risk drivers: stock cover in the lowest `low_coverage_percentile` of all parts,
+      at least `weak_supplier_share_threshold` (75%) of the approved suppliers in scorecard tier C or D, or a single source.
+      high = low cover AND (weak supplier base or single source); medium = any one driver; low = none.
+    columns:
+      - name: part_key
+        data_tests: [unique, not_null]
+      - name: months_of_coverage
+        description: "{{ doc('months_of_coverage') }}"
+      - name: coverage_percentile
+        data_tests: [is_valid_rate]
+      - name: weak_supplier_share
+        description: Share of the part's approved suppliers in scorecard tier C or D.
+        data_tests: [is_valid_rate]
+      - name: supply_risk_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["high", "medium", "low"]

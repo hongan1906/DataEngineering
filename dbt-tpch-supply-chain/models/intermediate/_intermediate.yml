@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_geography
+    description: Nation with its region.
+    columns:
+      - name: nation_key
+        data_tests: [unique, not_null]
+
+  - name: int_order_lines_enriched
+    description: >
+      Order lines joined to the order header, the supplier's unit cost for the part and the ship-mode lookup,
+      plus the lead-time and on-time measures used by every supply chain mart.
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+      - name: unit_supply_cost
+        description: Every order line must match an approved part x supplier row.
+        data_tests: [not_null]
+      - name: transport_category
+        data_tests: [not_null]
+      - name: is_on_time
+        description: "{{ doc('is_on_time') }}"
+      - name: delay_days
+        description: "{{ doc('delay_days') }}"
+      - name: order_to_receipt_days
+        description: Customer lead time – order date to receipt date.
+
+unit_tests:
+  - name: test_on_time_and_delay_logic
+    description: >
+      A line received on the commit date is on time (delay 0); a line received
+      3 days after the commit date is late (delay 3); net amount applies the discount.
+    model: int_order_lines_enriched
+    given:
+      - input: ref('stg_tpch__order_lines')
+        rows:
+          - {order_line_id: "a", order_key: 1, line_number: 1, part_key: 10, supplier_key: 100,
+             quantity: 2, gross_amount: 100, discount_rate: 0.10, tax_rate: 0.05,
+             return_flag: "N", line_status: "F", ship_date: "1995-01-05",
+             commit_date: "1995-01-20", receipt_date: "1995-01-20",
+             ship_instruction: "NONE", ship_mode: "TRUCK"}
+          - {order_line_id: "b", order_key: 1, line_number: 2, part_key: 10, supplier_key: 100,
+             quantity: 1, gross_amount: 50, discount_rate: 0, tax_rate: 0,
+             return_flag: "R", line_status: "F", ship_date: "1995-01-10",
+             commit_date: "1995-01-20", receipt_date: "1995-01-23",
+             ship_instruction: "NONE", ship_mode: "AIR"}
+      - input: ref('stg_tpch__orders')
+        rows:
+          - {order_key: 1, customer_key: 7, order_date: "1995-01-01",
+             order_priority: "1-URGENT", order_priority_rank: 1}
+      - input: ref('stg_tpch__part_suppliers')
+        rows:
+          - {part_key: 10, supplier_key: 100, unit_supply_cost: 30}
+      - input: ref('ship_mode_categories')
+        rows:
+          - {ship_mode: "TRUCK", transport_category: "road", is_expedited: false}
+          - {ship_mode: "AIR", transport_category: "air", is_expedited: true}
+    expect:
+      rows:
+        - {order_line_id: "a", is_on_time: true, delay_days: 0, transit_days: 15,
+           order_to_receipt_days: 19, net_amount: 90, supply_cost_amount: 60,
+           gross_margin_amount: 30, is_returned: false}
+        - {order_line_id: "b", is_on_time: false, delay_days: 3, transit_days: 13,
+           order_to_receipt_days: 22, net_amount: 50, supply_cost_amount: 30,
+           gross_margin_amount: 20, is_returned: true}

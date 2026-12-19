@@ -1,0 +1,8 @@
+ship_mode,transport_category,is_expedited
+AIR,air,true
+REG AIR,air,false
+TRUCK,road,false
+RAIL,rail,false
+SHIP,sea,false
+MAIL,parcel,false
+FOB,customer_pickup,false

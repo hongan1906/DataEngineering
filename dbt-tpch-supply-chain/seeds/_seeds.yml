@@ -1,0 +1,17 @@
+version: 2
+
+seeds:
+  - name: ship_mode_categories
+    description: >
+      Hand-made lookup that groups TPC-H ship modes into transport categories.
+      Kept as a seed (CSV in git) because it is small reference data owned by the business, not by a source system.
+    columns:
+      - name: ship_mode
+        data_tests: [unique, not_null]
+      - name: transport_category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["air", "road", "rail", "sea", "parcel", "customer_pickup"]
+      - name: is_expedited
+        data_tests: [not_null]

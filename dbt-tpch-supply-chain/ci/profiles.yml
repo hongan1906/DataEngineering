@@ -1,0 +1,14 @@
+# Placeholder profile for CI: `dbt parse` needs a profile but never connects.
+tpch_supply_chain:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: not-used
+      user: not-used
+      password: not-used
+      role: TPCH_ADMIN
+      warehouse: TPCH_WH
+      database: TPCH_ANALYTICS_DB
+      schema: DBT_CI
+      threads: 1
