@@ -12,10 +12,11 @@ with bucketed as (
 
 select
     v.vessel_group,
+    v.is_cargo,
     b.bucket_no,
     case b.bucket_no when 1 then 'under 6 h' when 2 then '6-24 h' when 3 then '1-3 days' when 4 then '3-7 days' else 'over 7 days' end as eta_age,
     {{ delay_measures() }},
     median(abs(b.delay_minutes)) as median_abs_error_minutes
 from bucketed b
 join {{ ref('dim_vessel_type') }} v on b.vessel_type_code = v.vessel_type_code
-group by v.vessel_group, b.bucket_no
+group by v.vessel_group, v.is_cargo, b.bucket_no

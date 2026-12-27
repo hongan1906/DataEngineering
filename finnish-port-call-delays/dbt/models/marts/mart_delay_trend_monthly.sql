@@ -10,6 +10,14 @@ with monthly as (
     select 'All vessels' as vessel_group, arrival_month, {{ delay_measures() }}
     from {{ ref('fct_port_arrivals') }}
     group by arrival_month
+
+    union all
+
+    select 'Cargo ships' as vessel_group, f.arrival_month, {{ delay_measures() }}
+    from {{ ref('fct_port_arrivals') }} f
+    join {{ ref('dim_vessel_type') }} v on f.vessel_type_code = v.vessel_type_code
+    where v.is_cargo
+    group by f.arrival_month
 )
 
 select

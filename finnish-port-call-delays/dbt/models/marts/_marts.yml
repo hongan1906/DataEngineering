@@ -30,7 +30,7 @@ models:
       - name: vessel_type_code
         data_tests: [not_null, unique]
   - name: mart_port_delays_monthly
-    description: Port and month. late_rate_pct = late arrivals / measured arrivals.
+    description: Port, vessel group and month. late_rate_pct = late arrivals / measured arrivals.
     columns:
       - name: late_rate_pct
         data_tests:

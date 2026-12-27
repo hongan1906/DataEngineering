@@ -55,20 +55,27 @@ def main(db, out, exports, min_arrivals, note):
     status = q("""select delay_status as "Status", count(*) as "Arrivals",
                   100.0 * count(*) / sum(count(*)) over () as "Share %" from fct_port_arrivals group by 1 order by 2 desc""")
     ports = q(f"""select port_name as "Port", cast(sum(measured_arrivals) as int) as "Measured arrivals", {rate} as "Late %"
-                  from mart_port_delays_monthly group by 1 having sum(measured_arrivals) >= {min_arrivals}
+                  from mart_port_delays_monthly where is_cargo group by 1 having sum(measured_arrivals) >= {min_arrivals}
                   order by 3 desc, 2 desc limit 15""")
     types = q(f"""select vessel_type as "Vessel type", cast(sum(measured_arrivals) as int) as "Measured arrivals", {rate} as "Late %"
                   from mart_vessel_type_delays_yearly group by 1 having sum(measured_arrivals) >= {min_arrivals} order by 3 desc""")
     years = q("""select cast(extract(year from arrival_month) as int) as "Year", count(*) filter (is_measured) as "Measured arrivals",
-                 round(100.0 * count(*) filter (is_late) / nullif(count(*) filter (is_measured), 0), 1) as "Late %",
-                 median(delay_minutes) filter (is_measured) as "Median delay (min)" from fct_port_arrivals group by 1 order by 1""")
+                 round(100.0 * count(*) filter (is_late) / nullif(count(*) filter (is_measured), 0), 1) as "Late % all",
+                 round(100.0 * count(*) filter (is_late and is_cargo) / nullif(count(*) filter (is_measured and is_cargo), 0), 1) as "Late % cargo ships",
+                 median(delay_minutes) filter (is_measured and is_cargo) as "Median delay cargo (min)"
+                 from fct_port_arrivals join dim_vessel_type using (vessel_type_code) group by 1 order by 1""")
     age = q(f"""select eta_age as "Age of last estimate", cast(sum(measured_arrivals) as int) as "Measured arrivals", {rate} as "Late %"
-                from mart_eta_age group by bucket_no, 1 order by bucket_no""")
+                from mart_eta_age where is_cargo group by bucket_no, 1 order by bucket_no""")
     trend = q("""select arrival_month, late_rate_pct from mart_delay_trend_monthly
-                 where vessel_group = 'All vessels' order by 1""")
+                 where vessel_group = 'Cargo ships' order by 1""")
+
+    group = lambda where: q(f"""select count(*) filter (is_measured) m,
+        coalesce(100.0 * count(*) filter (is_late) / nullif(count(*) filter (is_measured), 0), 0) r
+        from fct_port_arrivals join dim_vessel_type using (vessel_type_code) where {where}""").astype({"m": int}).iloc[0]
+    cargo, timetable = group("is_cargo"), group("vessel_group in ('Passenger and ferry', 'Ro-ro and car carrier')")
 
     if len(ports):
-        bars(ports, "Port", "Late %", "Share of arrivals more than 1 hour late, by port", out / "late_by_port.png")
+        bars(ports, "Port", "Late %", "Cargo ships more than 1 hour late, by port", out / "late_by_port.png")
     if len(types):
         bars(types, "Vessel type", "Late %", "Share of arrivals more than 1 hour late, by vessel type", out / "late_by_vessel_type.png")
     fig, ax = plt.subplots(figsize=(9, 3.6))
@@ -78,7 +85,7 @@ def main(db, out, exports, min_arrivals, note):
         ax.plot(x, trend.late_rate_pct.rolling(12).mean(), color=BLUE, lw=2.5, label="12-month average")
         ax.legend(frameon=False)
     ax.set_ylim(bottom=0)
-    ax.set_title("Late arrivals per month, all ports (%)", loc="left", fontweight="bold")
+    ax.set_title("Late cargo ships per month, all ports (%)", loc="left", fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
     fig.savefig(out / "late_trend.png", dpi=130, bbox_inches="tight")
     plt.close(fig)
@@ -91,11 +98,15 @@ Made by `reports/make_report.py` from the dbt marts. Late = more than 60 minutes
 
 **{total.n:,} arrivals** from {total.a:%d %b %Y} to {total.b:%d %b %Y}. The delay can be measured for **{total.m:,}** of them:
 **{100 * total.l / max(total.m, 1):.1f}%** were late and the median delay was **{total.med:.0f} minutes**.
-In {total.ex:.1f}% the actual time equals the estimate to the minute, which can mean the planned time was copied.
+
+**Cargo ships** (container, dry, bulk, tanker) were late in **{cargo.r:.1f}%** of {cargo.m:,.0f} arrivals, **ferries and ro-ro ships** in **{timetable.r:.1f}%**
+of {timetable.m:,.0f}. Ferries and ro-ro ships follow a timetable, so the port ranking, the trend and the estimate table use cargo ships only.
+
+In {total.ex:.1f}% of all arrivals the actual time equals the estimate to the minute, which can mean the planned time was copied.
 
 ## Which ports are late?
 
-Ports with at least {min_arrivals} measured arrivals.
+Cargo ships only, ports with at least {min_arrivals} measured arrivals.
 
 {chart('late_by_port.png', 'Late arrivals by port')}{table(ports)}
 ## Which vessel types are late?
@@ -103,8 +114,12 @@ Ports with at least {min_arrivals} measured arrivals.
 {chart('late_by_vessel_type.png', 'Late arrivals by vessel type')}{table(types)}
 ## Is it getting worse?
 
+The chart shows cargo ships. The first and last month can be incomplete.
+
 {chart('late_trend.png', 'Late arrivals per month')}{table(years)}
 ## Does the age of the estimate matter?
+
+Cargo ships only.
 
 {table(age)}
 ## How much of the data can be used?

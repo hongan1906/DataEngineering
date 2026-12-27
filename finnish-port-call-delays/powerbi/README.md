@@ -10,7 +10,7 @@ Run the pipeline first. `reports/make_report.py` writes the CSV files to `export
 (On Databricks: **Get data → Azure Databricks** and pick the same tables from `workspace.port_calls`.)
 
 Check the types: `ata` and `eta` are Date/time, `arrival_month` is Date, `delay_minutes` is Whole number,
-and `is_measured`, `is_late` and `is_exact_match` are True/False.
+and `is_measured`, `is_late`, `is_exact_match` and `is_cargo` are True/False.
 
 ## 2. Model
 
@@ -46,10 +46,10 @@ Late Rate Change = IF(NOT ISBLANK([Late Rate Last Year]), [Late Rate] - [Late Ra
 | Visual | Fields |
 |---|---|
 | 4 cards | Arrivals, Late Rate, Median Delay (min), Late Rate Change |
-| Bar chart | `dim_port[port_name]` by Late Rate, filtered to Measured Arrivals of 100 or more |
+| Bar chart | `dim_port[port_name]` by Late Rate, filtered to `is_cargo` = True and Measured Arrivals of 100 or more |
 | Line chart | `Dates[Date]` (month) by Late Rate and Late Rate Last Year |
 | Bar chart | `dim_vessel_type[vessel_type]` by Late Rate |
 | Slicers | Year, `dim_vessel_type[vessel_group]`, port |
 
-Check: the Late Rate card must match the number in `reports/results.md`.
+Check: with no slicer set, the Late Rate card must match the overall number in `reports/results.md`.
 Add a small text box: *Source: Fintraffic / digitraffic.fi, CC BY 4.0*.

@@ -49,7 +49,7 @@ There are two ways to run it: **locally with DuckDB** (free, no account), or on 
 |---|---|---|
 | `fct_port_arrivals` | port call that has arrived | delay, late yes/no, why a delay cannot be measured |
 | `dim_port`, `dim_vessel_type` | port / vessel type | names and vessel groups |
-| `mart_port_delays_monthly` | port and month | which ports are late |
+| `mart_port_delays_monthly` | port, vessel group and month | which ports are late |
 | `mart_vessel_type_delays_yearly` | vessel type and year | which vessel types are late |
 | `mart_delay_trend_monthly` | vessel group and month | same month a year before: winter against winter |
 | `mart_eta_age` | vessel group and age of the estimate | is an old estimate worse than a fresh one |
@@ -89,6 +89,8 @@ and run the report without `--min-arrivals`.
 - **Estimates changed after arrival are left out.** Otherwise a late ship looks on time.
 - **Not every delay is a delay.** Differences over 72 hours are treated as wrong dates. `delay_status` shows the reason for
   every row, and the report shows how much data was used.
+- **Cargo ships are compared separately.** Ferries and ro-ro ships follow a timetable and are almost never late, so mixing them in
+  makes ferry ports look better and hides the cargo delays.
 - **The first arrival counts.** A ship can move between areas of the same port, and that is not a new arrival.
 - **Full rebuild instead of incremental.** The data is small, so a simple rebuild is safer.
 

@@ -35,3 +35,34 @@ jobs:
       - run: dbt build --profiles-dir .
         working-directory: finnish-port-call-delays/dbt
       - run: python reports/make_report.py --min-arrivals 10 && cat reports/results.md
+
+  # Full period. Starts by hand, or with [full results] in the commit message.
+  full-results:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full results]')
+    needs: [tests, real-week]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m ingest.download --start 2024-01-01 --end 2026-12-31
+      - run: python -m ingest.load_duckdb
+      - run: dbt build --profiles-dir .
+        working-directory: finnish-port-call-delays/dbt
+      - run: python reports/make_report.py && cat reports/results.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: port-calls-raw-and-exports
+          path: |
+            finnish-port-call-delays/raw
+            finnish-port-call-delays/exports
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || git commit -m "Port calls: refresh results from the full period"
+          git pull --rebase && git push
