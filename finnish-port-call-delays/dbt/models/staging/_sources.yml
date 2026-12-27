@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: silver
+    schema: "{{ var('silver_schema') }}"
+    description: Built by ingest/load_duckdb.py (local) or databricks/01_bronze_silver.py
+    tables:
+      - name: port_call_areas
+        description: One row per port call and port area. All times are UTC.
+        columns:
+          - name: port_call_id
+            data_tests: [not_null]
+      - name: ports
+        columns:
+          - name: port_code
+            data_tests: [not_null]
+      - name: vessel_types
+        columns:
+          - name: vessel_type_code
+            data_tests: [not_null, unique]
