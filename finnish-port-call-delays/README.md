@@ -8,11 +8,26 @@ Built with **Python, Airflow, PySpark on Databricks, dbt, DuckDB and Power BI**.
 > **Why this question?** I have 5+ years in replenishment, supply planning and purchasing (Schneider Electric, KONE,
 > Mitsubishi Logisnext). Those jobs depend on goods arriving when expected. This project measures how far estimates can be trusted.
 
+## Findings
+
+87,040 arrivals, 1 January 2024 to 26 December 2026. Late = more than 60 minutes after the last estimate.
+
+1. **About one cargo ship in five is late** (21.3%). Ferries and ro-ro ships almost never are (0.6%).
+2. **Kokkola stands out:** 49.2% of cargo arrivals are late, against 21.5% in Kotka, the busiest cargo port in the ranking.
+   This may partly come from how arrival times are recorded there, so it needs a check before anyone acts on it.
+3. **It is not getting worse.** Late cargo ships: 22.2% in 2024, 20.4% in 2025, 21.2% in 2026. The peaks are in winter
+   (January 2024, February 2026).
+4. **Fresh estimates are better.** 10.0% late when the estimate was updated under 6 hours before arrival, 25.7% when it was 1–3 days old.
+
+![Late cargo ships per month](reports/late_trend.png)
+
+All tables and charts: **[reports/results.md](reports/results.md)**
+
 ### Status
 
 - [x] Download, Silver, dbt models, tests and report (DuckDB)
 - [x] PySpark transformations and dbt models tested on local Spark
-- [ ] Full 2024–2026 results in `reports/results.md`
+- [x] Full results, January 2024 to 26 December 2026
 - [ ] Run in a Databricks workspace
 - [ ] Power BI dashboard (`powerbi/` has the build guide)
 
