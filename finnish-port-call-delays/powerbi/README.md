@@ -1,28 +1,33 @@
-# Power BI dashboard: build guide
+# Power BI dashboard
 
-One page that answers: which ports and vessel types arrive late, and is it getting worse?
+Which ports and vessel types arrive late, and is it getting worse?
 
-## 1. Load the data
+![Dashboard](dashboard.png)
 
-Run the pipeline first. `reports/make_report.py` writes the CSV files to `exports/`.
+Open **[Finnish_Port_Call_Delays.pbix](Finnish_Port_Call_Delays.pbix)** in Power BI Desktop. The data is saved in the file.
 
-**Get data → Text/CSV**: `fct_port_arrivals.csv`, `dim_port.csv`, `dim_vessel_type.csv`.
-(On Databricks: **Get data → Azure Databricks** and pick the same tables from `workspace.port_calls`.)
+## Checked against the pipeline
 
-Check the types: `ata` and `eta` are Date/time, `arrival_month` is Date, `delay_minutes` is Whole number,
-and `is_measured`, `is_late`, `is_exact_match` and `is_cargo` are True/False.
-
-## 2. Model
-
-Create a date table: `Dates = CALENDAR(DATE(2024,1,1), DATE(2026,12,31))`, mark it as the date table, then connect:
-
-| From | To | Cardinality |
+| Check | Dashboard | [results.md](../reports/results.md) |
 |---|---|---|
-| `fct_port_arrivals[port_code]` | `dim_port[port_code]` | many to one |
-| `fct_port_arrivals[vessel_type_code]` | `dim_vessel_type[vessel_type_code]` | many to one |
-| `fct_port_arrivals[arrival_month]` | `Dates[Date]` | many to one |
+| All vessels, late | 7.8% | 7.8% |
+| Cargo ships, late | 21.3% | 21.3% |
+| 2026 only: all / cargo | 7.4% / 21.2% | 7.4% / 21.2% |
+| Helsinki, cargo ships | 25.3% | 25.3% |
 
-## 3. Measures
+## Model
+
+A star schema: one fact table and three dimensions, all relationships many to one.
+
+| From | To |
+|---|---|
+| `fct_port_arrivals[port_code]` | `dim_port[port_code]` |
+| `fct_port_arrivals[vessel_type_code]` | `dim_vessel_type[vessel_type_code]` |
+| `fct_port_arrivals[arrival_month]` | `Dates[Date]` |
+
+`Dates` is a calculated table, so a month can be compared with the same month a year before.
+
+## Measures
 
 ```dax
 Arrivals = COUNTROWS(fct_port_arrivals)
@@ -33,23 +38,29 @@ Late Arrivals = CALCULATE([Arrivals], fct_port_arrivals[is_late] = TRUE())
 
 Late Rate = DIVIDE([Late Arrivals], [Measured Arrivals])
 
-Median Delay (min) =
-CALCULATE(MEDIAN(fct_port_arrivals[delay_minutes]), fct_port_arrivals[is_measured] = TRUE())
+Late Rate (100+ arrivals) = IF([Measured Arrivals] >= 100, [Late Rate])
 
-Late Rate Last Year = CALCULATE([Late Rate], SAMEPERIODLASTYEAR(Dates[Date]))
+Late Rate Cargo = CALCULATE([Late Rate], KEEPFILTERS(dim_vessel_type[is_cargo] = TRUE()))
 
-Late Rate Change = IF(NOT ISBLANK([Late Rate Last Year]), [Late Rate] - [Late Rate Last Year])
+Late Rate Cargo (100+ arrivals) =
+IF(CALCULATE([Measured Arrivals], KEEPFILTERS(dim_vessel_type[is_cargo] = TRUE())) >= 100, [Late Rate Cargo])
+
+Late Rate Cargo Last Year = CALCULATE([Late Rate Cargo], SAMEPERIODLASTYEAR(Dates[Date]))
+
+Median Delay Cargo (min) =
+CALCULATE(MEDIAN(fct_port_arrivals[delay_minutes]), fct_port_arrivals[is_measured] = TRUE(),
+    KEEPFILTERS(dim_vessel_type[is_cargo] = TRUE()))
 ```
 
-## 4. The page
+- `DIVIDE` returns blank instead of an error when a port has no measured arrivals.
+- `KEEPFILTERS` keeps the vessel filter on the page, so choosing only ferries does not show cargo numbers.
+- The "100+ arrivals" measures hide small ports and rare vessel types, where a few ships would change the rate a lot.
 
-| Visual | Fields |
-|---|---|
-| 4 cards | Arrivals, Late Rate, Median Delay (min), Late Rate Change |
-| Bar chart | `dim_port[port_name]` by Late Rate, filtered to `is_cargo` = True and Measured Arrivals of 100 or more |
-| Line chart | `Dates[Date]` (month) by Late Rate and Late Rate Last Year |
-| Bar chart | `dim_vessel_type[vessel_type]` by Late Rate |
-| Slicers | Year, `dim_vessel_type[vessel_group]`, port |
+## Refresh the data
 
-Check: with no slicer set, the Late Rate card must match the overall number in `reports/results.md`.
-Add a small text box: *Source: Fintraffic / digitraffic.fi, CC BY 4.0*.
+1. Run the pipeline, or download `port-calls-raw-and-exports` from the full run in GitHub Actions. The CSV files are in `exports/`.
+2. In Power BI: **Transform data → Data source settings → Change source**, and choose your copies of `fct_port_arrivals.csv`,
+   `dim_port.csv` and `dim_vessel_type.csv`.
+3. **Refresh**. If `dim_port` shows Column1, Column2 and Column3, use **Use First Row as Headers** in Power Query.
+
+Source: Fintraffic / digitraffic.fi, CC BY 4.0.
