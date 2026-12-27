@@ -37,8 +37,9 @@ Projects marked *rebuilt* were written again after the course because the IBM la
 
 ## Other projects
 
+- **[Finnish port call delays](finnish-port-call-delays/)** — which ports and vessel types arrive late? Real open data from Fintraffic: Python, Airflow, PySpark on Databricks, dbt, DuckDB and Power BI.
 - **[dbt supply chain analytics on Snowflake](dbt-tpch-supply-chain/)** — dbt project on TPC-H: supplier scorecard, OTIF, ship-mode performance and part supply risk; incremental fact, SCD2 snapshot, 118 data tests + a unit test, CI with GitHub Actions.
-- **[COLEDEK23 / TPC-H Snowflake analytics](COLEDEK23/tpch-snowflake-analytics/)** — medallion pipeline with tasks, data quality checks, UDFs and Snowpark on Snowflake's TPC-H sample data (copied from [tpch-snowflake-analytics](https://github.com/hongan1906/tpch-snowflake-analytics)).
+- **[COLEDEK23 / TPC-H Snowflake analytics](COLEDEK23/tpch-snowflake-analytics/)** — medallion pipeline with tasks, data quality checks, UDFs and Snowpark on Snowflake's TPC-H sample data.
 
 ## Skills covered
 

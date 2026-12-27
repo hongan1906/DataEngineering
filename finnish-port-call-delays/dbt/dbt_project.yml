@@ -1,0 +1,20 @@
+name: finnish_port_calls
+version: "1.0.0"
+profile: finnish_port_calls
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target"]
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  late_after_minutes: 60      # an arrival counts as late when it is more than this after the ETA
+  outlier_hours: 72           # bigger differences are treated as wrong dates, not delays
+  silver_schema: port_calls_silver
+
+models:
+  finnish_port_calls:
+    staging: {+materialized: view}
+    intermediate: {+materialized: view}
+    marts: {+materialized: table}

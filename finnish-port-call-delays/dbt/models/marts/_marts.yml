@@ -1,0 +1,72 @@
+version: 2
+models:
+  - name: fct_port_arrivals
+    description: One row per port call that has arrived. The delay is actual minus last estimated arrival, in minutes.
+    columns:
+      - name: port_call_id
+        data_tests: [not_null, unique]
+      - name: port_code
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_port'), field: port_code}}
+      - name: vessel_type_code
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_vessel_type'), field: vessel_type_code}}
+      - name: ata
+        data_tests: [not_null]
+      - name: delay_status
+        description: Why a delay is or is not measured. Only 'measured' rows count in the KPIs.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [measured, no estimate, estimate changed after arrival, outlier]}
+      - name: is_exact_match
+        description: ATA equals ETA to the minute. Can mean the planned time was copied, so the share is reported.
+  - name: dim_port
+    columns:
+      - name: port_code
+        data_tests: [not_null, unique]
+  - name: dim_vessel_type
+    columns:
+      - name: vessel_type_code
+        data_tests: [not_null, unique]
+  - name: mart_port_delays_monthly
+    description: Port, vessel group and month. late_rate_pct = late arrivals / measured arrivals.
+    columns:
+      - name: late_rate_pct
+        data_tests:
+          - between: {arguments: {min_value: 0, max_value: 100}}
+  - name: mart_vessel_type_delays_yearly
+    description: Vessel type and year.
+    columns:
+      - name: late_rate_pct
+        data_tests:
+          - between: {arguments: {min_value: 0, max_value: 100}}
+  - name: mart_delay_trend_monthly
+    description: Vessel group and month, with the same month one year before.
+    columns:
+      - name: arrival_month
+        data_tests: [not_null]
+  - name: mart_eta_age
+    description: Forecast error by the age of the last estimate.
+    columns:
+      - name: measured_arrivals
+        data_tests: [not_null]
+
+unit_tests:
+  - name: delay_rules
+    model: fct_port_arrivals
+    given:
+      - input: ref('int_first_arrivals')
+        rows:
+          - {port_call_id: 1, eta: 2025-01-10 06:00:00, eta_updated_at: 2025-01-09 06:00:00, ata: 2025-01-10 07:00:00}
+          - {port_call_id: 2, eta: 2025-01-10 06:00:00, eta_updated_at: 2025-01-09 06:00:00, ata: 2025-01-10 07:01:00}
+          - {port_call_id: 3, eta: 2025-01-10 06:00:00, eta_updated_at: 2025-01-10 09:00:00, ata: 2025-01-10 08:00:00}
+          - {port_call_id: 4, eta: 2025-02-10 06:00:00, eta_updated_at: 2025-01-09 06:00:00, ata: 2025-01-10 06:00:00}
+          - {port_call_id: 5, eta: null, eta_updated_at: null, ata: 2025-01-10 06:00:00}
+    expect:
+      rows:
+        - {port_call_id: 1, delay_status: measured, is_late: false}
+        - {port_call_id: 2, delay_status: measured, is_late: true}
+        - {port_call_id: 3, delay_status: estimate changed after arrival, is_late: false}
+        - {port_call_id: 4, delay_status: outlier, is_late: false}
+        - {port_call_id: 5, delay_status: no estimate, is_late: false}
