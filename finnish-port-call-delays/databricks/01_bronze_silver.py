@@ -19,7 +19,22 @@ raw = f"/Volumes/{catalog}/port_calls_bronze/raw"
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC Run the cell above once, upload the raw files (`python -m ingest.upload_databricks`), then run the rest.
+# MAGIC **Run the cell above first.** Then put the raw files in the volume, in one of two ways:
+# MAGIC
+# MAGIC 1. Upload `port-calls-raw-and-exports.zip` (from GitHub Actions) to the volume `port_calls_bronze.raw` in Catalog.
+# MAGIC    The next cell unpacks it.
+# MAGIC 2. Or run `python -m ingest.upload_databricks` on your computer.
+
+# COMMAND ----------
+
+import os
+
+from unpack import unpack_raw
+
+for name in os.listdir(raw):
+    if name.endswith(".zip"):
+        print(name, "->", unpack_raw(f"{raw}/{name}", raw), "new files")
+print(len([n for n in os.listdir(raw) if n.startswith("port_calls_")]), "days of port calls in the volume")
 
 # COMMAND ----------
 

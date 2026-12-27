@@ -89,13 +89,14 @@ and run the report without `--min-arrivals`.
 **Airflow** (Linux, macOS or WSL): install Airflow 3 in the same environment, set `PORT_CALLS_HOME` to this folder and
 `AIRFLOW__CORE__DAGS_FOLDER` to `airflow/dags`, then run `airflow standalone` and switch the DAG on.
 
-## Run it on Databricks (Free Edition)
+## Run it on Databricks
 
 1. Add this repo as a **Git folder** and open `databricks/01_bronze_silver.py`. Run the first cell: it creates the schemas and the volume.
-2. On your computer: `pip install -r requirements-databricks.txt`, set `DATABRICKS_HOST`, `DATABRICKS_TOKEN` and
-   `DATABRICKS_HTTP_PATH` (from the SQL warehouse page), then `python -m ingest.upload_databricks`.
-3. Run the rest of the notebook.
-4. `cd dbt && dbt build --profiles-dir . --target databricks`
+2. Download `port-calls-raw-and-exports` from the latest full run in GitHub Actions and upload the zip to the volume
+   `workspace.port_calls_bronze.raw` (Catalog).
+3. Run the rest of the notebook. It unpacks the zip and builds the Bronze and Silver tables.
+4. On your computer: `pip install -r requirements-databricks.txt`, set `DATABRICKS_HOST`, `DATABRICKS_TOKEN` and
+   `DATABRICKS_HTTP_PATH` (from the SQL warehouse page), then `cd dbt && dbt build --profiles-dir . --target databricks`
 
 ## Decisions
 
