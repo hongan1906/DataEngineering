@@ -1,0 +1,2 @@
+dbt-databricks>=1.8
+databricks-sdk>=0.40
