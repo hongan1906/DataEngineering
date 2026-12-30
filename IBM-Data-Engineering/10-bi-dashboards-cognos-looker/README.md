@@ -11,7 +11,3 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
 | Project | [project/](project/) — car sales dashboard (rebuilt in Python) |
-
-## Still to add
-
-- [ ] Optional: a link to your Looker Studio report

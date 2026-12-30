@@ -11,7 +11,3 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
 | Project | _Theory course — no graded project_ |
-
-## Still to add
-
-- [ ] Optional: your graded portfolio/resume assignment, or your own interview Q&A notes

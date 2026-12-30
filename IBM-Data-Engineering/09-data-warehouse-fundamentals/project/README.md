@@ -41,7 +41,6 @@ waste type and zone.
 | `sql/05_materialized_view.sql` | `max_waste_stats` view | 16 |
 | `scripts/download_data.sh` | Fetch the 4 CSVs into `data/` | |
 | `scripts/run_all.sh` | Build everything end to end | |
-| `screenshots/` | Course screenshots (`1-MyDimDate.jpg` … `16-mv.jpg`) | |
 
 ## Run it
 

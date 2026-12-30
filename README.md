@@ -49,7 +49,7 @@ SQL (MySQL, PostgreSQL, Db2) · Python (pandas, DB-API) · Bash & cron · data m
 
 ```
 IBM-Data-Engineering/NN-course-name/
-├── README.md          what the course covers + what is still to add
+├── README.md          what the course covers
 ├── notes/
 │   ├── theory.md      concepts in my own words + interview questions
 │   └── cheatsheet.md  syntax and commands with short examples

@@ -20,7 +20,7 @@ The data science team trained a `LinearRegressionModel` (feature: `year`, label:
 - Practice lab: saving/loading a model ([IBM notebook](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0321EN-SkillsNetwork/Bigdata%20and%20Spark/Practise_Lab_-_Model_saving_and_loading.ipynb))
 - Graded lab: [`search_terms_analysis.py`](search_terms_analysis.py)
 
-**Predicted sales for 2023:** ___ (fill in from your run)
+The script prints the predicted sales for 2023.
 
 ## Run it
 

@@ -10,8 +10,4 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/)  |
-
-## Still to add
-
-- [ ] Screenshots `1-MyDimDate.jpg` … `16-mv.jpg` from the final project
+| Project | [project/](project/) — solid waste star-schema warehouse in PostgreSQL |

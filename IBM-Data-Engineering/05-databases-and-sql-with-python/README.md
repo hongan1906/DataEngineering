@@ -11,7 +11,3 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
 | Project | [project/](project/) — Chicago census, crime and schools SQL (rebuilt) |
-
-## Still to add
-
-- [ ] Optional: the real Chicago CSVs in `project/data/full` to run the queries on real data

@@ -11,7 +11,3 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
 | Project | [project/](project/) — Spark DataFrames + Spark SQL on employee data (rebuilt) |
-
-## Still to add
-
-Nothing — complete.

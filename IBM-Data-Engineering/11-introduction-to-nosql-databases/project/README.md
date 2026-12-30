@@ -2,7 +2,7 @@
 
 A hands-on learning project based on IBM Skills Network exercises. This repository demonstrates basic NoSQL database administration, data import/export, aggregation, CQL data modeling, secondary indexing, and verification.
 
-> **Scope:** Educational lab using a sample movie dataset (100 movie records imported in the lab). Commands are reproducible templates; results reported below reflect observed lab output or exercise expectations, not independent reruns.
+> **Scope:** Educational lab using a sample movie dataset (100 movie records imported in the lab). The results table says which numbers come from my lab run and which are the course answers.
 
 ## Project workflow
 
@@ -39,22 +39,17 @@ Cassandra: entertainment.movies
 - Creating a secondary index on `rating` and using it to filter movies with `WHERE rating = 'G'`.
 - Recognizing that Cassandra data models and indexes should generally be designed around query patterns; a secondary index is a lab demonstration, not automatically the best solution for large production datasets.
 
-## Results and evidence
+## Results
 
-| Task | Database | Operation | Result |
+| Database | Operation | Result | Source |
 | --- | --- | --- | --- |
-| 1 | MongoDB | Import `movies.json` into `entertainment.movies` | **100 documents imported, 0 failed** (confirmed in lab screenshot) |
-| 2 | MongoDB | Release year with highest movie count | Query included; execute to record actual top year |
-| 3 | MongoDB | Movies released after 1999 | **99** (exercise expected result) |
-| 4 | MongoDB | Average votes for movies released in 2007 | **192.5** (exercise expected result) |
-| 5 | MongoDB | Export five fields as `partial_data.csv` | Procedure included; output file is not bundled |
-| 6 | Cassandra | Create `entertainment` keyspace | Created in lab |
-| 7 | Cassandra | Import CSV into `entertainment.movies` | **100 rows imported, 0 skipped** (confirmed in lab screenshot) |
-| 8 | Cassandra | Count imported rows | Expected **100**; rerun query to verify |
-| 9 | Cassandra | Create index on `rating` | Command included; verify with `DESCRIBE TABLE` |
-| 10 | Cassandra | Count G-rated movies | Query included; actual count not provided |
+| MongoDB | Import `movies.json` into `entertainment.movies` | 100 documents, 0 failed | my lab run |
+| MongoDB | Movies released after 1999 | 99 | course answer |
+| MongoDB | Average votes for movies released in 2007 | 192.5 | course answer |
+| Cassandra | Create the `entertainment` keyspace | created | my lab run |
+| Cassandra | Import the CSV into `entertainment.movies` | 100 rows, 0 skipped | my lab run |
 
-Avoid reporting exercise-provided expected values as personally verified until you have run the queries and captured the results.
+The other queries (top release year, CSV export, index on `rating`, G-rated count) are in [`mongodb/`](mongodb/) and [`cassandra/`](cassandra/).
 
 ## Repository layout
 
@@ -65,12 +60,10 @@ Avoid reporting exercise-provided expected values as personally verified until y
 ├── mongodb/
 │   ├── import_export.sh
 │   └── queries.js
-├── cassandra/
-│   ├── schema.cql
-│   ├── import_verify.cql
-│   └── queries.cql
-└── screenshots/
-    └── README.md
+└── cassandra/
+    ├── schema.cql
+    ├── import_verify.cql
+    └── queries.cql
 ```
 
 ## Prerequisites
@@ -87,7 +80,6 @@ Avoid reporting exercise-provided expected values as personally verified until y
 3. Run the MongoDB commands in `mongodb/import_export.sh` **one at a time**, adjusting the host/user settings to your environment.
 4. Run the MongoDB queries in `mongosh` after selecting the `entertainment` database (`use entertainment`).
 5. In `cqlsh`, run `cassandra/schema.cql`, then `cassandra/import_verify.cql` (edit the CSV path), then `cassandra/queries.cql`.
-6. Save redacted screenshots in `screenshots/` and update the result table above with your actual outputs.
 
 **Note:** The example MongoDB host IP displayed in the hosted lab was ephemeral, so scripts use configurable host values rather than a fixed IP. The Cassandra lab used a managed `cqlsh` session. Your connection settings may differ.
 
@@ -103,18 +95,11 @@ Avoid reporting exercise-provided expected values as personally verified until y
 
 ## Security and limitations
 
-- **Never commit passwords**, authentication URIs, `.env`, or full terminal screenshots containing credentials. Redact both current and older credentials.
+- **Never commit passwords**, authentication URIs or `.env`.
 - The `movies.json` and `partial_data.csv` files are omitted: this package contains the workflow and commands, not the course dataset.
 - A single-node `SimpleStrategy` replication factor of 1 is suitable **only for this learning environment**.
 - `COUNT(*)` in Cassandra can be expensive on large tables; it is used here because the dataset is small.
 - Cassandra secondary indexes can be inefficient for low-cardinality fields like ratings at scale. Production designs should consider the query pattern and partition key first.
-
-## Next steps
-
-- Add sanitized screenshots showing each query and its result.
-- Experiment with MongoDB indexes and `explain()`.
-- Try query-driven Cassandra modeling, e.g. a table partitioned by rating, and benchmark the query tradeoffs.
-- Document the exact MongoDB year with most releases and Cassandra count of G-rated movies from verified terminal output.
 
 ## Attribution
 

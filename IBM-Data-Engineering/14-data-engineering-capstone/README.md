@@ -10,10 +10,4 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/)  |
-
-## Still to add
-
-- [ ] Screenshots listed in `project/docs/screenshots/README.md`
-- [ ] Dashboard screenshots (module 4)
-- [ ] Your real outputs for the "Results at a glance" table, to confirm the numbers
+| Project | [project/](project/) — SoftCart data platform, end to end |

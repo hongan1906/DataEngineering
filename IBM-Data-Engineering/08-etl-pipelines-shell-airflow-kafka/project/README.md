@@ -42,7 +42,6 @@ project/
 ├── tests/
 │   └── test_dag.py               # DAG integrity tests (pytest)
 ├── kafka/                        # streaming part (generator, reader, MySQL table)
-├── screenshots/                  # put the assignment screenshots here
 ├── data/                         # local data (git-ignored except sample/)
 ├── docker-compose.yml            # run Airflow locally
 └── requirements.txt
@@ -58,19 +57,19 @@ If you can't download it, `python scripts/make_sample_data.py data/sample` gener
 
 ## How to run
 
-### Option A — IBM Skills Network lab (for the graded screenshots)
+### Option A — IBM Skills Network lab
 ```bash
 sudo mkdir -p /home/project/airflow/dags/finalassignment/staging
 sudo chmod -R 777 /home/project/airflow/dags/finalassignment
 sudo curl "<dataset url above>" -o /home/project/airflow/dags/finalassignment/tolldata.tgz
 
 cp dags/ETL_toll_data.py /home/project/airflow/dags/       # "submit" the DAG
-airflow dags list | grep ETL_toll_data                     # submit_dag.jpg
+airflow dags list | grep ETL_toll_data
 airflow dags list-import-errors                            # if it's missing
-airflow dags unpause ETL_toll_data                         # unpause_trigger_dag.jpg
+airflow dags unpause ETL_toll_data
 airflow dags trigger ETL_toll_data
-airflow tasks list ETL_toll_data                           # dag_tasks.jpg
-airflow dags list-runs -d ETL_toll_data                    # dag_runs.jpg
+airflow tasks list ETL_toll_data
+airflow dags list-runs -d ETL_toll_data
 ```
 
 ### Option B — locally with Docker
@@ -98,11 +97,7 @@ pytest -q
 ## Notes
 - Built for **Airflow 2.4+** (uses `schedule=`). On an older Airflow, change it to `schedule_interval=timedelta(days=1)`.
 - `start_date` is "today" (as the assignment asks) via `pendulum.today("UTC")`; trigger the DAG manually to run it right away.
-- Replace `owner` and `email` in `default_args` with your own details.
 - `transform_data` upper-cases **only** the vehicle type column (`tr` on that column, then `paste` back) instead of the whole line, so timestamps stay intact.
-
-## Screenshots
-See [`screenshots/README.md`](screenshots/README.md) for the full checklist.
 
 ## Kafka part — streaming toll data
 

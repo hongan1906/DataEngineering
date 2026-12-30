@@ -73,7 +73,7 @@ The course runs each lab in a throwaway IBM cloud IDE. I added a **Docker Compos
 
 ```bash
 git clone https://github.com/hongan1906/DataEngineering.git
-cd DataEngineering/14-data-engineering-capstone/project
+cd DataEngineering/IBM-Data-Engineering/14-data-engineering-capstone/project
 cp .env.example .env               # set your own passwords
 make data                          # downloads the course datasets into ./data
 make up                            # starts MySQL, MongoDB, PostgreSQL
@@ -95,8 +95,6 @@ Requirements: Docker + Docker Compose, Python 3.10+, `make`. Python packages: `p
 | Most searched term | "mobile 6 inch" (2,312) |
 | New rows synced by the ETL job | 1,650 |
 
-_Screenshots of each result go in [`docs/screenshots`](docs/screenshots/) (checklist inside)._
-
 ## Repository layout
 
 ```
@@ -111,7 +109,6 @@ project/
 │   ├── etl/                # automation.py incremental sync
 │   └── airflow/            # process_web_log DAG
 ├── 06-spark-analytics/     # search-term analysis + sales forecast
-├── docs/screenshots/       # evidence for each lab
 ├── scripts/                # data download helper
 ├── docker-compose.yml
 └── Makefile

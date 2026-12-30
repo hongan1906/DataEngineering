@@ -10,10 +10,4 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/)  |
-
-## Still to add
-
-- [ ] Your real query outputs (top release year, G-rated count) to replace the "expected" values in the results table
-- [ ] Cloudant part, if your final project included it
-- [ ] Screenshots of each task (passwords hidden)
+| Project | [project/](project/) — movie data from MongoDB to Cassandra |
