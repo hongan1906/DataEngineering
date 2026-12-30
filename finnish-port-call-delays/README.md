@@ -23,14 +23,6 @@ Built with **Python, Airflow, PySpark on Databricks, dbt, DuckDB and Power BI**.
 
 All tables and charts: **[reports/results.md](reports/results.md)**
 
-### Status
-
-- [x] Download, Silver, dbt models, tests and report (DuckDB)
-- [x] PySpark transformations and dbt models tested on local Spark
-- [x] Full results, January 2024 to 26 December 2026
-- [x] Notebook and dbt job run in a Databricks workspace
-- [x] [Power BI dashboard](powerbi/)
-
 ## How it works
 
 ```mermaid

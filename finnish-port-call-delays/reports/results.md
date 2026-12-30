@@ -1,6 +1,5 @@
 # Results
 
-
 Made by `reports/make_report.py` from the dbt marts. Late = more than 60 minutes after the last estimated arrival (ETA).
 
 **87,040 arrivals** from 01 Jan 2024 to 26 Dec 2026. The delay can be measured for **84,250** of them:

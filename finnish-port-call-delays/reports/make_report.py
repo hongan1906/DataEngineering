@@ -93,8 +93,7 @@ def main(db, out, exports, min_arrivals, note):
     chart = lambda f, alt: f"![{alt}]({f})\n\n" if (out / f).exists() else ""
     (out / "results.md").write_text(f"""# Results
 
-{f'> **{note}**' + chr(10) if note else ''}
-Made by `reports/make_report.py` from the dbt marts. Late = more than 60 minutes after the last estimated arrival (ETA).
+{f'> **{note}**' + chr(10) * 2 if note else ''}Made by `reports/make_report.py` from the dbt marts. Late = more than 60 minutes after the last estimated arrival (ETA).
 
 **{total.n:,} arrivals** from {total.a:%d %b %Y} to {total.b:%d %b %Y}. The delay can be measured for **{total.m:,}** of them:
 **{100 * total.l / max(total.m, 1):.1f}%** were late and the median delay was **{total.med:.0f} minutes**.
