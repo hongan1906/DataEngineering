@@ -1,6 +1,6 @@
 # Coffee Shop Sales Database (PostgreSQL)
 
-Final project for *Introduction to Relational Databases (RDBMS)*, IBM / Coursera. Graded 100% (AI-graded option).
+Final project for *Introduction to Relational Databases (RDBMS)*, IBM / Coursera.
 
 **Task in short:** design a normalized relational database for a coffee shop chain that records sales receipts, the items on each receipt, products and their categories, and the staff working at each store. Then implement it in SQL with a reporting view and a materialized view.
 

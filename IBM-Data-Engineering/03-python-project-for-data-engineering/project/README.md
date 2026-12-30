@@ -2,7 +2,7 @@
 
 Projects for *Python Project for Data Engineering*, IBM / Coursera.
 
-> **Note:** I rebuilt this code after finishing the course, because the lab environment wasn't saved. It follows the course brief and is tested, but it is not the file I submitted for grading. My graded score was 75% (AI-graded option).
+> **Note:** I rebuilt this code after finishing the course, because the lab environment wasn't saved. It follows the course brief and is tested, but it is not the file I submitted.
 
 ## 1. Final project: largest banks (`banks_project.py`)
 

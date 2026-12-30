@@ -2,7 +2,7 @@
 
 Final project for *BI Dashboards with IBM Cognos Analytics and Google Looker*, IBM / Coursera.
 
-> **Note:** I rebuilt this after finishing the course. The original dashboard was made in Cognos / Looker Studio inside the course lab and wasn't saved. This version recreates the same kind of dashboard in Python so anyone can reproduce it. The data in `data/sample` is **made up**. My graded score was 93% (AI-graded option).
+> **Note:** I rebuilt this after finishing the course. The original dashboard was made in Cognos / Looker Studio inside the course lab and wasn't saved. This version recreates the same kind of dashboard in Python so anyone can reproduce it. The data in `data/sample` is **made up**.
 
 ![Dashboard](output/dashboard.png)
 

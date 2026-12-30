@@ -10,4 +10,4 @@ Part of the [IBM Data Engineering Professional Certificate](https://www.coursera
 |---|---|
 | Theory review | [notes/theory.md](notes/theory.md) |
 | Syntax cheat sheet | [notes/cheatsheet.md](notes/cheatsheet.md) |
-| Project | [project/](project/) — coffee shop sales database (graded 100%) |
+| Project | [project/](project/) — coffee shop sales database |

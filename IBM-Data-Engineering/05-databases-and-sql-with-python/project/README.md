@@ -2,7 +2,7 @@
 
 Final assignment for *Databases and SQL for Data Science with Python*, IBM / Coursera.
 
-> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded this assignment through a quiz on the query results (85%), so this is the SQL behind those answers, written again and tested. The `data/sample` files are **made up** and only have the shape of the real tables.
+> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded this assignment through a quiz on the query results, so this is the SQL behind those answers, written again and tested. The `data/sample` files are **made up** and only have the shape of the real tables.
 
 ## Data
 Three tables from the City of Chicago open-data portal (the course provides cleaned CSVs):

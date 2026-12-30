@@ -2,7 +2,7 @@
 
 Final project for *Machine Learning with Apache Spark*, IBM / Coursera.
 
-> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded the project through a quiz on its results (100%). This script covers the same steps and is tested. The data in `data/sample` is **made up**, generated with realistic relationships (heavier, more powerful cars use more fuel; newer cars use less).
+> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded the project through a quiz on its results. This script covers the same steps and is tested. The data in `data/sample` is **made up**, generated with realistic relationships (heavier, more powerful cars use more fuel; newer cars use less).
 
 ## Pipeline ([`mpg_pipeline.py`](mpg_pipeline.py))
 ```

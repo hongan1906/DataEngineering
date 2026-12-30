@@ -2,7 +2,7 @@
 
 Final assignment for *Introduction to Big Data with Spark and Hadoop*, IBM / Coursera.
 
-> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded the assignment through a final assessment quiz (90%). This script does the same kind of DataFrame and Spark SQL tasks and is tested. The data in `data/sample` is **made up**.
+> **Note:** I rebuilt this code after finishing the course, because the lab notebook wasn't saved. The course graded the assignment through a final assessment quiz. This script does the same kind of DataFrame and Spark SQL tasks and is tested. The data in `data/sample` is **made up**.
 
 ## What the script does ([`spark_employees.py`](spark_employees.py))
 | # | Task | Spark feature |

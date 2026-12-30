@@ -2,7 +2,7 @@
 
 Final project for *Hands-on Introduction to Linux Commands and Shell Scripting*, IBM / Coursera.
 
-> **Note:** I rebuilt this script after finishing the course, because the lab environment wasn't saved. It follows the course brief and is tested, but it is not the exact file I submitted (graded 75%, AI-graded option).
+> **Note:** I rebuilt this script after finishing the course, because the lab environment wasn't saved. It follows the course brief and is tested, but it is not the exact file I submitted.
 
 ## What it does
 [`backup.sh`](backup.sh) takes a **target** directory and a **destination** directory and:

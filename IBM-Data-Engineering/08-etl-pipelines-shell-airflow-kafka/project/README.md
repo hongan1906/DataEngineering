@@ -101,7 +101,7 @@ pytest -q
 
 ## Kafka part — streaming toll data
 
-> **Note:** I rebuilt this part after finishing the course, because the lab environment wasn't saved. It follows the course brief, but it is not the exact code I submitted. The final assignment was graded 84% (AI-graded option).
+> **Note:** I rebuilt this part after finishing the course, because the lab environment wasn't saved. It follows the course brief, but it is not the exact code I submitted.
 
 ```
 toll_traffic_generator.py ──► Kafka topic "toll" ──► streaming_data_reader.py ──► MySQL tolldata.livetolldata

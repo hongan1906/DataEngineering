@@ -2,7 +2,7 @@
 
 Final project for *Relational Database Administration (DBA)*, IBM / Coursera.
 
-> **Note:** I rebuilt these scripts after finishing the course, because the lab environment wasn't saved. They cover the same DBA tasks as the final project, but they are not the files I submitted (graded 80%, AI-graded option). The PostgreSQL scripts are tested end to end; the MySQL and Db2 files are syntax-checked only, since I had no MySQL or Db2 server.
+> **Note:** I rebuilt these scripts after finishing the course, because the lab environment wasn't saved. They cover the same DBA tasks as the final project, but they are not the files I submitted. The PostgreSQL scripts are tested end to end; the MySQL and Db2 files are syntax-checked only, since I had no MySQL or Db2 server.
 
 ## Tasks covered
 
