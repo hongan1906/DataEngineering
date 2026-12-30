@@ -4,7 +4,7 @@ import pytest
 
 
 def test_dag_loads_with_the_right_order():
-    pytest.importorskip("airflow")
+    pytest.importorskip("airflow.models")  # not "airflow": the project folder has the same name
     from airflow.models.dagbag import DagBag
 
     bag = DagBag(str(Path(__file__).parents[1] / "airflow" / "dags"), include_examples=False)

@@ -19,17 +19,9 @@ Built with **Python, Airflow, PySpark on Databricks, dbt, DuckDB and Power BI**.
    (January 2024, February 2026).
 4. **Fresh estimates are better.** 10.0% late when the estimate was updated under 6 hours before arrival, 25.7% when it was 1–3 days old.
 
-![Late cargo ships per month](reports/late_trend.png)
+![Power BI dashboard](powerbi/dashboard.png)
 
 All tables and charts: **[reports/results.md](reports/results.md)**
-
-### Status
-
-- [x] Download, Silver, dbt models, tests and report (DuckDB)
-- [x] PySpark transformations and dbt models tested on local Spark
-- [x] Full results, January 2024 to 26 December 2026
-- [ ] Run in a Databricks workspace
-- [ ] Power BI dashboard (`powerbi/` has the build guide)
 
 ## How it works
 
@@ -55,7 +47,7 @@ There are two ways to run it: **locally with DuckDB** (free, no account), or on 
 | `dbt/` | Staging, intermediate and mart models, data tests, one unit test |
 | `airflow/dags/` | Monthly DAG with catch-up from January 2024 |
 | `reports/` | Script that makes the charts and `results.md` |
-| `powerbi/` | Dashboard build guide with DAX measures |
+| `powerbi/` | Dashboard (`.pbix`), picture, data model and DAX measures |
 | `tests/` | Tests on small fake data |
 
 ## Data model
@@ -95,8 +87,9 @@ and run the report without `--min-arrivals`.
 2. Download `port-calls-raw-and-exports` from the latest full run in GitHub Actions and upload the zip to the volume
    `workspace.port_calls_bronze.raw` (Catalog).
 3. Run the rest of the notebook. It unpacks the zip and builds the Bronze and Silver tables.
-4. On your computer: `pip install -r requirements-databricks.txt`, set `DATABRICKS_HOST`, `DATABRICKS_TOKEN` and
-   `DATABRICKS_HTTP_PATH` (from the SQL warehouse page), then `cd dbt && dbt build --profiles-dir . --target databricks`
+4. Create a **Job** with a **dbt** task: source Workspace, project directory `finnish-port-call-delays/dbt`, one command
+   `dbt build`, catalog `workspace`, schema `port_calls`. Run `CREATE SCHEMA IF NOT EXISTS workspace.port_calls` first if the
+   schema is not in the list. No access token is needed.
 
 ## Decisions
 
